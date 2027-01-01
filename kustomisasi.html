@@ -838,7 +838,7 @@
         const from = params.get("from") || "";
         const safeName = /^[a-zA-Z0-9 _\-().]+\.html$/i.test(from)
           ? from
-          : "Website Ulang Tahun Romantis.html";
+          : "index.html";
         return `${encodeURI(safeName)}?skip=1`;
       }
 
