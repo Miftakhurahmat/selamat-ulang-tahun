@@ -1,0 +1,1332 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kustomisasi — Website Ulang Tahun</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-ivory: #faf7f2;
+        --bg-soft: #ffffff;
+        --bg-cream: #f3ede4;
+        --accent-rose: #c97a8b;
+        --accent-rose-soft: #eed8dd;
+        --accent-gold: #c5a47e;
+        --text-main: #3a312d;
+        --text-muted: #7b6c65;
+        --border-soft: rgba(197, 164, 126, 0.28);
+        --shadow-soft: 0 18px 45px rgba(58, 49, 45, 0.06);
+        --shadow-card: 0 10px 30px rgba(58, 49, 45, 0.05);
+        --font-serif: "Cormorant Garamond", Georgia, serif;
+        --font-sans:
+          "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-hand: "Caveat", cursive;
+        --radius-lg: 24px;
+        --radius-md: 16px;
+        --radius-sm: 10px;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: var(--font-sans);
+        background-color: var(--bg-ivory);
+        color: var(--text-main);
+        line-height: 1.65;
+        min-height: 100vh;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.028;
+        background-image: radial-gradient(#3a312d 0.65px, transparent 0.65px);
+        background-size: 22px 22px;
+      }
+
+      #petal-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(250, 247, 242, 0.88);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border-soft);
+      }
+
+      .topbar-inner {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 14px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .topbar-left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .dirty-badge {
+        display: none;
+        font-size: 0.72rem;
+        color: #a65c6c;
+        background: var(--accent-rose-soft);
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-weight: 500;
+      }
+
+      .dirty-badge.show {
+        display: inline-block;
+      }
+
+      .container {
+        position: relative;
+        z-index: 2;
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 40px 24px 100px;
+      }
+
+      .page-header {
+        text-align: center;
+        margin-bottom: 34px;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--accent-gold);
+        margin-bottom: 8px;
+      }
+
+      .page-title {
+        font-family: var(--font-serif);
+        font-size: clamp(2rem, 4.5vw, 2.9rem);
+        font-weight: 500;
+        line-height: 1.15;
+        margin-bottom: 10px;
+      }
+
+      .page-desc {
+        font-size: 0.94rem;
+        color: var(--text-muted);
+        font-weight: 300;
+        max-width: 580px;
+        margin: 0 auto;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 11px 22px;
+        border-radius: 999px;
+        font-family: var(--font-sans);
+        font-size: 0.84rem;
+        font-weight: 500;
+        cursor: pointer;
+        border: 1px solid transparent;
+        text-decoration: none;
+        transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .btn-primary {
+        background: var(--accent-rose);
+        color: #fff;
+        box-shadow: 0 8px 20px rgba(201, 122, 139, 0.26);
+      }
+
+      .btn-primary:hover {
+        background: #b9697b;
+        transform: translateY(-2px);
+      }
+
+      .btn-outline {
+        background: rgba(255, 255, 255, 0.8);
+        color: var(--text-main);
+        border-color: var(--border-soft);
+      }
+
+      .btn-outline:hover {
+        background: #fff;
+        border-color: var(--accent-gold);
+        transform: translateY(-2px);
+      }
+
+      .btn-danger {
+        background: transparent;
+        color: #a65c6c;
+        border-color: rgba(166, 92, 108, 0.35);
+      }
+
+      .btn-danger:hover {
+        background: #fdf0f2;
+      }
+
+      .btn-sm {
+        padding: 8px 15px;
+        font-size: 0.78rem;
+      }
+
+      /* Tabs */
+      .tabs {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 30px;
+      }
+
+      .tab-btn {
+        padding: 10px 22px;
+        border-radius: 999px;
+        border: 1px solid var(--border-soft);
+        background: rgba(255, 255, 255, 0.7);
+        color: var(--text-muted);
+        font-family: var(--font-sans);
+        font-size: 0.84rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.25s ease;
+      }
+
+      .tab-btn:hover {
+        border-color: var(--accent-rose);
+        color: var(--text-main);
+      }
+
+      .tab-btn.active {
+        background: var(--text-main);
+        border-color: var(--text-main);
+        color: #fff;
+      }
+
+      .tab-panel {
+        display: none;
+      }
+
+      .tab-panel.active {
+        display: block;
+        animation: fadeIn 0.35s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Cards & Forms */
+      .card {
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid var(--border-soft);
+        border-radius: var(--radius-lg);
+        padding: clamp(22px, 3.5vw, 34px);
+        box-shadow: var(--shadow-soft);
+        margin-bottom: 24px;
+      }
+
+      .card-title {
+        font-family: var(--font-serif);
+        font-size: 1.55rem;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+
+      .card-desc {
+        font-size: 0.84rem;
+        color: var(--text-muted);
+        margin-bottom: 22px;
+      }
+
+      .form-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+
+      .form-group {
+        margin-bottom: 18px;
+      }
+
+      .form-group:last-child {
+        margin-bottom: 0;
+      }
+
+      .form-group label {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.76rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-bottom: 7px;
+      }
+
+      .form-group label small {
+        font-weight: 400;
+        text-transform: none;
+        letter-spacing: 0;
+        color: var(--accent-gold);
+      }
+
+      .form-group input,
+      .form-group textarea,
+      .form-group select {
+        width: 100%;
+        padding: 11px 14px;
+        border: 1px solid var(--border-soft);
+        border-radius: var(--radius-sm);
+        font-family: var(--font-sans);
+        font-size: 0.88rem;
+        color: var(--text-main);
+        background: var(--bg-ivory);
+        outline: none;
+        transition:
+          border-color 0.25s ease,
+          background 0.25s ease;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus,
+      .form-group select:focus {
+        border-color: var(--accent-rose);
+        background: #fff;
+      }
+
+      .form-group textarea {
+        min-height: 110px;
+        resize: vertical;
+        line-height: 1.6;
+      }
+
+      /* Moments Editor */
+      .moments-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px;
+      }
+
+      .moment-card {
+        background: #fff;
+        border: 1px solid var(--border-soft);
+        border-radius: var(--radius-md);
+        padding: 20px;
+        box-shadow: var(--shadow-card);
+      }
+
+      .moment-top {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+
+      .moment-thumb {
+        width: 82px;
+        height: 86px;
+        border-radius: 8px;
+        overflow: hidden;
+        background: var(--bg-cream);
+        border: 1px solid rgba(197, 164, 126, 0.22);
+        flex-shrink: 0;
+      }
+
+      .moment-thumb img,
+      .moment-thumb svg {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .moment-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        flex: 1;
+      }
+
+      .moment-badge {
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent-gold);
+        font-weight: 600;
+      }
+
+      /* Prayers & Coupons Editor */
+      .sub-card {
+        background: var(--bg-ivory);
+        border: 1px solid rgba(197, 164, 126, 0.22);
+        border-radius: var(--radius-md);
+        padding: 18px;
+        margin-bottom: 14px;
+      }
+
+      .sub-card:last-child {
+        margin-bottom: 0;
+      }
+
+      .state-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 16px;
+        background: var(--bg-ivory);
+        border: 1px solid rgba(197, 164, 126, 0.22);
+        border-radius: var(--radius-sm);
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+      }
+
+      .state-row p {
+        font-size: 0.86rem;
+        color: var(--text-main);
+      }
+
+      /* Bottom Action Bar */
+      .bottom-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 28px;
+        padding-top: 22px;
+        border-top: 1px solid var(--border-soft);
+      }
+
+      .action-group {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      /* Toast */
+      .toast {
+        position: fixed;
+        top: 78px;
+        left: 50%;
+        transform: translateX(-50%) translateY(-16px);
+        background: var(--text-main);
+        color: #fff;
+        padding: 10px 22px;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        z-index: 200;
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.35s ease;
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      @media (max-width: 780px) {
+        .form-grid-2,
+        .moments-grid {
+          grid-template-columns: 1fr;
+        }
+        .topbar-inner {
+          justify-content: center;
+        }
+        .bottom-actions {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .action-group {
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="petal-canvas"></canvas>
+    <div id="toast" class="toast"></div>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <a href="index.html" class="btn btn-outline btn-sm" id="back-link">
+            ← Kembali ke Halaman Utama
+          </a>
+          <span class="dirty-badge" id="dirty-badge">Belum disimpan</span>
+        </div>
+        <div class="action-group">
+          <button
+            type="button"
+            class="btn btn-outline btn-sm"
+            id="btn-save-top"
+          >
+            Simpan
+          </button>
+          <button
+            type="button"
+            class="btn btn-primary btn-sm"
+            id="btn-preview-save"
+          >
+            Simpan &amp; Lihat Hasil
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="page-header">
+        <span class="eyebrow">Pengaturan Konten</span>
+        <h1 class="page-title">Mode Kustomisasi</h1>
+        <p class="page-desc">
+          Ubah nama, tanggal jadian, surat ucapan, foto momen, doa, catatan
+          kecil, serta kupon hadiah. Semua perubahan disimpan di browser dan
+          langsung tampil di halaman utama.
+        </p>
+      </div>
+
+      <nav class="tabs" aria-label="Kategori kustomisasi">
+        <button type="button" class="tab-btn active" data-tab="utama">
+          Utama &amp; Surat
+        </button>
+        <button type="button" class="tab-btn" data-tab="momen">
+          Foto &amp; Momen
+        </button>
+        <button type="button" class="tab-btn" data-tab="konten">
+          Doa, Catatan &amp; Kupon
+        </button>
+      </nav>
+
+      <!-- TAB 1: UTAMA & SURAT -->
+      <section class="tab-panel active" id="tab-utama">
+        <div class="card">
+          <h2 class="card-title">Identitas &amp; Penghitung Waktu</h2>
+          <p class="card-desc">
+            Digunakan pada layar amplop, bagian utama (hero), dan penghitung
+            waktu bersama.
+          </p>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="cfg-recipient">Nama Pacar</label>
+              <input
+                type="text"
+                id="cfg-recipient"
+                placeholder="Mis. Nama Pacar"
+              />
+            </div>
+            <div class="form-group">
+              <label for="cfg-sender">Nama Pengirim</label>
+              <input
+                type="text"
+                id="cfg-sender"
+                placeholder="Mis. Nama Pengirim"
+              />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="cfg-date">
+              Tanggal Jadian
+              <small id="cfg-date-preview"></small>
+            </label>
+            <input type="date" id="cfg-date" />
+          </div>
+          <div class="form-group">
+            <label for="cfg-subtitle">Subjudul Hero</label>
+            <textarea id="cfg-subtitle" style="min-height: 84px"></textarea>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Isi Surat Ucapan</h2>
+          <p class="card-desc">
+            Pisahkan setiap paragraf dengan satu baris kosong (tekan Enter dua
+            kali).
+          </p>
+          <div class="form-group">
+            <label for="cfg-letter">Paragraf Surat</label>
+            <textarea id="cfg-letter" style="min-height: 220px"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: FOTO & MOMEN -->
+      <section class="tab-panel" id="tab-momen">
+        <div class="card">
+          <h2 class="card-title">6 Kartu Momen Polaroid</h2>
+          <p class="card-desc">
+            Unggah foto baru dari HP atau laptop (otomatis dikompres) dan
+            sesuaikan cerita di balik setiap momen. Foto langsung tersimpan saat
+            diunggah.
+          </p>
+          <div class="moments-grid" id="moments-editor"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: DOA, CATATAN & KUPON -->
+      <section class="tab-panel" id="tab-konten">
+        <div class="card">
+          <h2 class="card-title">4 Kartu Doa</h2>
+          <p class="card-desc">
+            Ubah judul, ikon, dan isi doa pada kartu lipat interaktif.
+          </p>
+          <div id="prayers-editor"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Toples Catatan Kecil</h2>
+          <p class="card-desc">
+            Tulis satu kalimat apresiasi per baris. Baris kosong akan diabaikan.
+          </p>
+          <div class="form-group">
+            <label for="cfg-notes">
+              Daftar Catatan
+              <small id="notes-count"></small>
+            </label>
+            <textarea id="cfg-notes" style="min-height: 230px"></textarea>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">3 Kupon Spesial Ulang Tahun</h2>
+          <p class="card-desc">
+            Sesuaikan hadiah yang muncul setelah lilin ditiup.
+          </p>
+          <div id="coupons-editor"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Kelola Data Tersimpan</h2>
+          <p class="card-desc">
+            Berguna jika Anda baru mencoba tombol kupon atau kotak harapan
+            sebelum memberikannya.
+          </p>
+          <div class="state-row">
+            <p id="claims-info">Status klaim kupon</p>
+            <button
+              type="button"
+              class="btn btn-outline btn-sm"
+              id="btn-reset-claims"
+            >
+              Reset Klaim Kupon
+            </button>
+          </div>
+          <div class="state-row">
+            <p id="wishes-info">Harapan langit tersimpan</p>
+            <button
+              type="button"
+              class="btn btn-outline btn-sm"
+              id="btn-reset-wishes"
+            >
+              Hapus Semua Harapan
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div class="bottom-actions">
+        <button type="button" class="btn btn-danger" id="btn-reset">
+          Reset Semua ke Default
+        </button>
+        <div class="action-group">
+          <button type="button" class="btn btn-outline" id="btn-save-bottom">
+            Simpan Perubahan
+          </button>
+          <button
+            type="button"
+            class="btn btn-primary"
+            id="btn-preview-save-bottom"
+          >
+            Simpan &amp; Kembali
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      const DEFAULT_DATA = {
+        namaPacar: "Nadia",
+        namaPengirim: "Raka",
+        tanggalJadian: "2024-02-14",
+        subjudulHero:
+          "Terima kasih sudah lahir ke dunia, tumbuh menjadi pribadi yang begitu hangat, dan memilih berjalan bersamaku sampai hari ini.",
+        suratParagraf: [
+          "Selamat ulang tahun, sayang. Hari ini dunia bertambah satu alasan indah untuk dirayakan, dan aku bersyukur sekali bisa ikut melihatmu bertumbuh di tahun yang baru.",
+          "Terima kasih untuk setiap tawa yang kamu bagi, setiap cerita kecil yang kamu percaya padaku, dan cara tenangmu membuat hari-hari biasa terasa seperti rumah.",
+          "Aku tahu hidup tidak selalu ringan, tapi aku ingin kamu selalu ingat bahwa kamu tidak pernah sendirian. Selama kamu masih mau menggenggam tanganku, aku akan selalu berusaha menjadi tempat pulang yang aman untukmu.",
+          "Semoga di usiamu yang baru ini, langkahmu semakin lapang, hatimu semakin tenang, dan hal-hal baik yang kamu usahakan diam-diam segera menemukan jalannya.",
+        ],
+        momen: [
+          {
+            id: "m1",
+            kategori: "Awal Cerita",
+            tanggal: "14 Feb 2024",
+            lokasi: "Kedai Kopi Sudut Jalan",
+            judul: "Pertemuan Pertama",
+            caption: "Awal dari obrolan yang lupa waktu.",
+            pesanRahasia:
+              "Aku masih ingat cara kamu tertawa pelan waktu mencoba menutupi rasa gugup. Sejak sore itu, aku tahu kamu berbeda.",
+            temaSvg: "kopi",
+            foto: null,
+          },
+          {
+            id: "m2",
+            kategori: "Awal Cerita",
+            tanggal: "25 Feb 2024",
+            lokasi: "Taman Kota",
+            judul: "Kencan Pertama",
+            caption: "Langkah canggung yang berubah jadi nyaman.",
+            pesanRahasia:
+              "Pulang dari sore itu, aku tersenyum sendiri sepanjang jalan karena rasanya kita sudah saling kenal lama.",
+            temaSvg: "taman",
+            foto: null,
+          },
+          {
+            id: "m3",
+            kategori: "Perjalanan",
+            tanggal: "18 Mei 2024",
+            lokasi: "Perbukitan Sore",
+            judul: "Perjalanan Bersama",
+            caption: "Melihat senja yang tenang di sisimu.",
+            pesanRahasia:
+              "Ternyata perjalanan paling menyenangkan bukanlah soal seberapa jauh kita pergi, tapi siapa yang duduk di sampingku.",
+            temaSvg: "senja",
+            foto: null,
+          },
+          {
+            id: "m4",
+            kategori: "Perjalanan",
+            tanggal: "09 Nov 2024",
+            lokasi: "Teras Toko Tua",
+            judul: "Tawa di Tengah Hujan",
+            caption: "Berteduh sambil berbagi cerita random.",
+            pesanRahasia:
+              "Hujan biasanya membuat orang terburu-buru pulang, tapi hari itu aku justru berharap hujannya turun lebih lama.",
+            temaSvg: "hujan",
+            foto: null,
+          },
+          {
+            id: "m5",
+            kategori: "Sederhana",
+            tanggal: "12 Jan 2025",
+            lokasi: "Jalan Sore Favorit",
+            judul: "Momen Sederhana Favorit",
+            caption: "Tidak melakukan apa-apa, tapi terasa cukup.",
+            pesanRahasia:
+              "Momen paling mahal dalam ingatanku justru saat kita hanya duduk tenang sambil mendengarkan lagu kesukaan kita.",
+            temaSvg: "bunga",
+            foto: null,
+          },
+          {
+            id: "m6",
+            kategori: "Sederhana",
+            tanggal: "Hari Ini",
+            lokasi: "Di Mana Pun Kita Berada",
+            judul: "Hari Spesialmu",
+            caption: "Dan banyak halaman indah yang menanti.",
+            pesanRahasia:
+              "Terima kasih sudah sampai di titik ini bersama aku. Mari kita kumpulkan lebih banyak cerita baik di tahun-tahun berikutnya.",
+            temaSvg: "lilin",
+            foto: null,
+          },
+        ],
+        doa: [
+          {
+            judul: "Kesehatan & Ketenangan",
+            ikon: "heart",
+            isi: "Semoga tubuhmu selalu diberi kesehatan, tidurmu selalu nyenyak, dan pikiranmu selalu menemukan ruang tenang di tengah ramainya hari.",
+          },
+          {
+            judul: "Cita-Cita & Langkahmu",
+            ikon: "star",
+            isi: "Semoga setiap usaha kecil yang kamu rawat diam-diam membuahkan hasil indah di waktu terbaiknya. Aku selalu bangga pada prosesmu.",
+          },
+          {
+            judul: "Hal-Hal Kecil yang Membahagiakan",
+            ikon: "sun",
+            isi: "Semoga harimu selalu dipenuhi hal sederhana yang membuatmu tersenyum: makanan enak, lagu hangat, dan orang-orang yang tulus menyayangimu.",
+          },
+          {
+            judul: "Kita",
+            ikon: "infinity",
+            isi: "Semoga kita terus belajar saling memahami dengan sabar, tumbuh bersama tanpa saling menahan, dan selalu memilih satu sama lain setiap hari.",
+          },
+        ],
+        catatanKecil: [
+          "Aku suka cara kamu benar-benar mendengarkan cerita orang lain tanpa menyela.",
+          "Kehadiranmu punya cara ajaib untuk membuat suasana hatiku lebih tenang hanya dalam beberapa menit.",
+          "Terima kasih sudah selalu sabar menghadapi sisi diriku yang kadang keras kepala dan kurang peka.",
+          "Matamu selalu berbinar waktu kamu menceritakan hal yang kamu sukai, dan itu salah satu hal favoritku di dunia.",
+          "Aku bangga pada caramu bangkit lagi meski sempat lelah—kamu jauh lebih kuat dari yang kamu kira.",
+          "Kamu membuat hal-hal sederhana seperti makan malam biasa terasa layak untuk selalu dikenang.",
+          "Terima kasih karena selalu jadi diri sendiri saat bersamaku, tanpa perlu berpura-pura kuat setiap waktu.",
+          "Kebaikan hatimu sering muncul di hal-hal kecil yang mungkin tidak semua orang sadari, tapi aku selalu melihatnya.",
+          "Di antara banyaknya suara di kepala, memikirkanmu selalu jadi hal yang paling menenangkan.",
+          "Aku suka bagaimana kita bisa tertawa karena hal sepele yang hanya kita berdua yang mengerti.",
+          "Terima kasih sudah memilih tetap berjalan bersamaku, bahkan di hari-hari yang tidak selalu mudah.",
+          "Kalau suatu hari nanti aku lupa bagaimana rasanya pulang, aku hanya perlu melihat ke arahmu.",
+        ],
+        kupon: [
+          {
+            id: "k1",
+            judul: "Makan Malam Pilihanmu",
+            deskripsi: "Bebas pilih tempat makan favoritmu kapan pun.",
+          },
+          {
+            id: "k2",
+            judul: "Jalan Santai Tanpa Buru-buru",
+            deskripsi: "Satu sore penuh untuk berkeliling dan ngobrol santai.",
+          },
+          {
+            id: "k3",
+            judul: "Peluk & Dengar Ceritamu Sepuasnya",
+            deskripsi: "Berlaku kapan saja saat kamu butuh ditemani.",
+          },
+        ],
+      };
+
+      const STORAGE_KEY = "bday_romantic_data_v1";
+      const WISHES_KEY = "bday_romantic_wishes_v1";
+      const CLAIMS_KEY = "bday_romantic_claims_v1";
+
+      let DATA = loadData();
+      let isDirty = false;
+
+      function getBackUrl() {
+        const params = new URLSearchParams(window.location.search);
+        const from = params.get("from") || "";
+        const safeName = /^[a-zA-Z0-9 _\-().]+\.html$/i.test(from)
+          ? from
+          : "Website Ulang Tahun Romantis.html";
+        return `${encodeURI(safeName)}?skip=1`;
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function loadData() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (!saved) return structuredClone(DEFAULT_DATA);
+          return { ...structuredClone(DEFAULT_DATA), ...JSON.parse(saved) };
+        } catch {
+          return structuredClone(DEFAULT_DATA);
+        }
+      }
+
+      function saveData() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(DATA));
+          return true;
+        } catch {
+          showToast(
+            "Penyimpanan browser penuh, coba gunakan foto berukuran lebih kecil.",
+          );
+          return false;
+        }
+      }
+
+      function setDirty(state) {
+        isDirty = state;
+        document.getElementById("dirty-badge").classList.toggle("show", state);
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2600);
+      }
+
+      function formatTanggalIndo(dateStr) {
+        const d = new Date(dateStr + "T00:00:00");
+        if (isNaN(d)) return "";
+        return d.toLocaleDateString("id-ID", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        });
+      }
+
+      function getEditorialSvg(tema) {
+        const svgs = {
+          kopi: `<svg viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="420" fill="#F2E9DF"/><circle cx="310" cy="95" r="58" fill="#E8D3CA"/><path d="M120 265 h140 v20 a60 60 0 0 1 -60 60 h-20 a60 60 0 0 1 -60 -60 z" fill="#FFFFFF"/><path d="M260 278 h18 a20 20 0 0 1 0 40 h-18" fill="none" stroke="#FFFFFF" stroke-width="10"/><ellipse cx="190" cy="265" rx="70" ry="14" fill="#E6D8C8"/><path d="M165 230 Q155 205 170 185 M195 225 Q185 198 202 175 M222 232 Q215 210 228 192" stroke="#C5A47E" stroke-width="3" stroke-linecap="round" fill="none"/><rect x="88" y="345" width="210" height="8" rx="4" fill="#C97A8B" opacity="0.28"/></svg>`,
+          taman: `<svg viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="420" fill="#EDF0E8"/><circle cx="115" cy="105" r="52" fill="#F6E3D5"/><path d="M0 290 Q120 240 240 290 T400 280 V420 H0 Z" fill="#D9E0CE"/><path d="M0 330 Q160 280 400 340 V420 H0 Z" fill="#C6CEB8"/><rect x="130" y="268" width="140" height="12" rx="4" fill="#C5A47E"/><rect x="144" y="280" width="8" height="36" fill="#A68562"/><rect x="248" y="280" width="8" height="36" fill="#A68562"/><circle cx="290" cy="220" r="36" fill="#E8C6CE" opacity="0.7"/><circle cx="322" cy="242" r="24" fill="#EED8DD" opacity="0.8"/></svg>`,
+          senja: `<svg viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F7DFD6"/><stop offset="100%" stop-color="#E7C2B8"/></linearGradient></defs><rect width="400" height="420" fill="url(#sg)"/><circle cx="200" cy="205" r="72" fill="#FFF2E2" opacity="0.9"/><path d="M0 265 Q110 215 215 270 T400 250 V420 H0 Z" fill="#B58E92"/><path d="M0 315 Q160 265 400 325 V420 H0 Z" fill="#8D6E72"/></svg>`,
+          hujan: `<svg viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="420" fill="#E8ECEF"/><path d="M100 220 Q100 130 200 130 Q300 130 300 220 Z" fill="#C97A8B" opacity="0.85"/><line x1="200" y1="130" x2="200" y2="305" stroke="#7B6C65" stroke-width="5" stroke-linecap="round"/><path d="M200 305 a14 14 0 0 1 -28 0" fill="none" stroke="#7B6C65" stroke-width="5" stroke-linecap="round"/><g stroke="#9EB0BD" stroke-width="2.5" stroke-linecap="round" opacity="0.7"><line x1="80" y1="80" x2="72" y2="112"/><line x1="145" y1="60" x2="137" y2="92"/><line x1="275" y1="75" x2="267" y2="107"/><line x1="330" y1="150" x2="322" y2="182"/><line x1="95" y1="265" x2="87" y2="297"/><line x1="295" y1="270" x2="287" y2="302"/></g></svg>`,
+          bunga: `<svg viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="420" fill="#F8F1EA"/><path d="M200 340 Q195 250 200 170" stroke="#9BAA93" stroke-width="5" fill="none"/><ellipse cx="172" cy="265" rx="28" ry="12" transform="rotate(-28 172 265)" fill="#B8C5AF"/><ellipse cx="228" cy="245" rx="28" ry="12" transform="rotate(28 228 245)" fill="#B8C5AF"/><circle cx="200" cy="145" r="30" fill="#E6B2BE"/><circle cx="175" cy="162" r="24" fill="#EED2D9"/><circle cx="225" cy="162" r="24" fill="#EED2D9"/><circle cx="200" cy="160" r="14" fill="#C5A47E"/></svg>`,
+          lilin: `<svg viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="420" fill="#F5ECE4"/><circle cx="200" cy="165" r="85" fill="#FFF7E8"/><rect x="172" y="210" width="56" height="125" rx="10" fill="#FFFFFF" stroke="#E2D3C2" stroke-width="2"/><path d="M200 128 C218 158, 222 178, 200 196 C178 178, 182 158, 200 128 Z" fill="#C97A8B" opacity="0.88"/><path d="M200 148 C209 163, 211 175, 200 186 C189 175, 191 163, 200 148 Z" fill="#FFF3D2"/></svg>`,
+        };
+        return svgs[tema] || svgs.bunga;
+      }
+
+      function compressImage(file, callback) {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 900;
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            callback(canvas.toDataURL("image/jpeg", 0.78));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function renderNotesCount() {
+        const count = document
+          .getElementById("cfg-notes")
+          .value.split(/\n/)
+          .map((s) => s.trim())
+          .filter(Boolean).length;
+        document.getElementById("notes-count").textContent = `${count} catatan`;
+      }
+
+      function renderStateInfo() {
+        let claimed = [];
+        let wishes = [];
+        try {
+          claimed = JSON.parse(localStorage.getItem(CLAIMS_KEY) || "[]");
+        } catch {}
+        try {
+          wishes = JSON.parse(localStorage.getItem(WISHES_KEY) || "[]");
+        } catch {}
+        document.getElementById("claims-info").textContent =
+          `${claimed.length} dari ${DATA.kupon.length} kupon saat ini berstatus sudah diklaim.`;
+        document.getElementById("wishes-info").textContent =
+          `${wishes.length} harapan langit tersimpan di browser ini.`;
+      }
+
+      function renderMomentsEditor() {
+        const container = document.getElementById("moments-editor");
+        const kategoriOpts = ["Awal Cerita", "Perjalanan", "Sederhana"];
+        container.innerHTML = DATA.momen
+          .map(
+            (m, idx) => `
+        <div class="moment-card" data-idx="${idx}">
+          <div class="moment-top">
+            <div class="moment-thumb" id="moment-preview-${idx}">
+              ${m.foto ? `<img src="${escapeHtml(m.foto)}" alt="${escapeHtml(m.judul)}" />` : getEditorialSvg(m.temaSvg)}
+            </div>
+            <div class="moment-actions">
+              <span class="moment-badge">Momen #${idx + 1}</span>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                  Ganti Foto
+                  <input type="file" accept="image/*" hidden data-upload-idx="${idx}" />
+                </label>
+                <button type="button" class="btn btn-danger btn-sm" data-clear-photo-idx="${idx}">Pakai Ilustrasi</button>
+              </div>
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Kategori</label>
+              <select class="m-kategori">
+                ${kategoriOpts.map((k) => `<option value="${k}" ${m.kategori === k ? "selected" : ""}>${k}</option>`).join("")}
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Tanggal</label>
+              <input type="text" class="m-tanggal" value="${escapeHtml(m.tanggal)}" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Judul Momen</label>
+            <input type="text" class="m-judul" value="${escapeHtml(m.judul)}" />
+          </div>
+          <div class="form-group">
+            <label>Lokasi</label>
+            <input type="text" class="m-lokasi" value="${escapeHtml(m.lokasi)}" />
+          </div>
+          <div class="form-group">
+            <label>Caption Singkat</label>
+            <input type="text" class="m-caption" value="${escapeHtml(m.caption)}" />
+          </div>
+          <div class="form-group">
+            <label>Pesan Rahasia (di Modal Foto)</label>
+            <textarea class="m-pesan" style="min-height:80px;">${escapeHtml(m.pesanRahasia)}</textarea>
+          </div>
+        </div>
+      `,
+          )
+          .join("");
+
+        container.querySelectorAll('input[type="file"]').forEach((input) => {
+          input.addEventListener("change", (e) => {
+            const file = e.target.files[0];
+            const idx = Number(e.target.dataset.uploadIdx);
+            if (!file || isNaN(idx)) return;
+            compressImage(file, (dataUrl) => {
+              DATA.momen[idx].foto = dataUrl;
+              document.getElementById(`moment-preview-${idx}`).innerHTML =
+                `<img src="${escapeHtml(dataUrl)}" alt="${escapeHtml(DATA.momen[idx].judul)}" />`;
+              if (saveData())
+                showToast(`Foto Momen #${idx + 1} berhasil diperbarui!`);
+            });
+            e.target.value = "";
+          });
+        });
+
+        container.querySelectorAll("[data-clear-photo-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.clearPhotoIdx);
+            DATA.momen[idx].foto = null;
+            document.getElementById(`moment-preview-${idx}`).innerHTML =
+              getEditorialSvg(DATA.momen[idx].temaSvg);
+            if (saveData())
+              showToast(`Momen #${idx + 1} dikembalikan ke ilustrasi.`);
+          });
+        });
+      }
+
+      function renderPrayersEditor() {
+        const container = document.getElementById("prayers-editor");
+        const iconOpts = [
+          { val: "heart", label: "Hati" },
+          { val: "star", label: "Bintang" },
+          { val: "sun", label: "Matahari" },
+          { val: "infinity", label: "Tak Terhingga" },
+        ];
+        container.innerHTML = DATA.doa
+          .map(
+            (d, idx) => `
+        <div class="sub-card prayer-edit-item" data-idx="${idx}">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Judul Doa #${idx + 1}</label>
+              <input type="text" class="p-judul" value="${escapeHtml(d.judul)}" />
+            </div>
+            <div class="form-group">
+              <label>Ikon</label>
+              <select class="p-ikon">
+                ${iconOpts.map((o) => `<option value="${o.val}" ${d.ikon === o.val ? "selected" : ""}>${o.label}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Isi Doa</label>
+            <textarea class="p-isi" style="min-height:80px;">${escapeHtml(d.isi)}</textarea>
+          </div>
+        </div>
+      `,
+          )
+          .join("");
+      }
+
+      function renderCouponsEditor() {
+        const container = document.getElementById("coupons-editor");
+        container.innerHTML = DATA.kupon
+          .map(
+            (k, idx) => `
+        <div class="sub-card coupon-edit-item" data-idx="${idx}">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Judul Kupon #${idx + 1}</label>
+              <input type="text" class="k-judul" value="${escapeHtml(k.judul)}" />
+            </div>
+            <div class="form-group">
+              <label>Deskripsi</label>
+              <input type="text" class="k-deskripsi" value="${escapeHtml(k.deskripsi)}" />
+            </div>
+          </div>
+        </div>
+      `,
+          )
+          .join("");
+      }
+
+      function populateForm() {
+        document.getElementById("cfg-recipient").value = DATA.namaPacar;
+        document.getElementById("cfg-sender").value = DATA.namaPengirim;
+        document.getElementById("cfg-date").value = DATA.tanggalJadian;
+        document.getElementById("cfg-date-preview").textContent =
+          formatTanggalIndo(DATA.tanggalJadian);
+        document.getElementById("cfg-subtitle").value = DATA.subjudulHero;
+        document.getElementById("cfg-letter").value =
+          DATA.suratParagraf.join("\n\n");
+        document.getElementById("cfg-notes").value =
+          DATA.catatanKecil.join("\n");
+        renderNotesCount();
+        renderMomentsEditor();
+        renderPrayersEditor();
+        renderCouponsEditor();
+        renderStateInfo();
+        setDirty(false);
+      }
+
+      function collectAndSave() {
+        DATA.namaPacar =
+          document.getElementById("cfg-recipient").value.trim() ||
+          DEFAULT_DATA.namaPacar;
+        DATA.namaPengirim =
+          document.getElementById("cfg-sender").value.trim() ||
+          DEFAULT_DATA.namaPengirim;
+        DATA.tanggalJadian =
+          document.getElementById("cfg-date").value ||
+          DEFAULT_DATA.tanggalJadian;
+        DATA.subjudulHero =
+          document.getElementById("cfg-subtitle").value.trim() ||
+          DEFAULT_DATA.subjudulHero;
+
+        const rawLetter = document.getElementById("cfg-letter").value.trim();
+        DATA.suratParagraf = rawLetter
+          ? rawLetter
+              .split(/\n\s*\n/)
+              .map((s) => s.trim())
+              .filter(Boolean)
+          : DEFAULT_DATA.suratParagraf;
+
+        document.querySelectorAll(".moment-card").forEach((card) => {
+          const idx = Number(card.dataset.idx);
+          DATA.momen[idx] = {
+            ...DATA.momen[idx],
+            kategori: card.querySelector(".m-kategori").value,
+            tanggal: card.querySelector(".m-tanggal").value.trim(),
+            judul: card.querySelector(".m-judul").value.trim(),
+            lokasi: card.querySelector(".m-lokasi").value.trim(),
+            caption: card.querySelector(".m-caption").value.trim(),
+            pesanRahasia: card.querySelector(".m-pesan").value.trim(),
+          };
+        });
+
+        document.querySelectorAll(".prayer-edit-item").forEach((item) => {
+          const idx = Number(item.dataset.idx);
+          DATA.doa[idx] = {
+            judul: item.querySelector(".p-judul").value.trim(),
+            ikon: item.querySelector(".p-ikon").value,
+            isi: item.querySelector(".p-isi").value.trim(),
+          };
+        });
+
+        const rawNotes = document
+          .getElementById("cfg-notes")
+          .value.split(/\n/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        DATA.catatanKecil = rawNotes.length
+          ? rawNotes
+          : DEFAULT_DATA.catatanKecil;
+
+        document.querySelectorAll(".coupon-edit-item").forEach((item) => {
+          const idx = Number(item.dataset.idx);
+          DATA.kupon[idx] = {
+            ...DATA.kupon[idx],
+            judul: item.querySelector(".k-judul").value.trim(),
+            deskripsi: item.querySelector(".k-deskripsi").value.trim(),
+          };
+        });
+
+        if (saveData()) {
+          setDirty(false);
+          showToast("Semua perubahan berhasil disimpan!");
+          return true;
+        }
+        return false;
+      }
+
+      // Back link
+      const backUrl = getBackUrl();
+      document.getElementById("back-link").href = backUrl;
+
+      // Tabs
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document
+            .querySelectorAll(".tab-btn")
+            .forEach((b) => b.classList.remove("active"));
+          document
+            .querySelectorAll(".tab-panel")
+            .forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          document
+            .getElementById(`tab-${btn.dataset.tab}`)
+            .classList.add("active");
+        });
+      });
+
+      // Mark dirty on edits
+      document.querySelector("main").addEventListener("input", (e) => {
+        if (e.target.id === "cfg-date") {
+          document.getElementById("cfg-date-preview").textContent =
+            formatTanggalIndo(e.target.value);
+        }
+        if (e.target.id === "cfg-notes") renderNotesCount();
+        if (e.target.matches("input, textarea, select")) setDirty(true);
+      });
+
+      window.addEventListener("beforeunload", (e) => {
+        if (isDirty) {
+          e.preventDefault();
+          e.returnValue = "";
+        }
+      });
+
+      // Save & navigation buttons
+      document
+        .getElementById("btn-save-top")
+        .addEventListener("click", collectAndSave);
+      document
+        .getElementById("btn-save-bottom")
+        .addEventListener("click", collectAndSave);
+
+      function saveAndReturn() {
+        if (collectAndSave()) {
+          window.location.href = backUrl;
+        }
+      }
+      document
+        .getElementById("btn-preview-save")
+        .addEventListener("click", saveAndReturn);
+      document
+        .getElementById("btn-preview-save-bottom")
+        .addEventListener("click", saveAndReturn);
+
+      // Reset all
+      document.getElementById("btn-reset").addEventListener("click", () => {
+        if (
+          !confirm(
+            "Kembalikan semua teks dan foto momen ke pengaturan default?",
+          )
+        )
+          return;
+        localStorage.removeItem(STORAGE_KEY);
+        DATA = structuredClone(DEFAULT_DATA);
+        populateForm();
+        showToast("Berhasil dikembalikan ke pengaturan default.");
+      });
+
+      document
+        .getElementById("btn-reset-claims")
+        .addEventListener("click", () => {
+          localStorage.removeItem(CLAIMS_KEY);
+          renderStateInfo();
+          showToast("Status klaim kupon berhasil direset.");
+        });
+
+      document
+        .getElementById("btn-reset-wishes")
+        .addEventListener("click", () => {
+          if (!confirm("Hapus semua harapan langit yang tersimpan?")) return;
+          localStorage.removeItem(WISHES_KEY);
+          renderStateInfo();
+          showToast("Daftar harapan langit berhasil dikosongkan.");
+        });
+
+      // Partikel latar belakang halus
+      const canvas = document.getElementById("petal-canvas");
+      const ctx = canvas.getContext("2d");
+      let particles = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      function initParticles() {
+        particles = Array.from({ length: 20 }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: 2 + Math.random() * 3,
+          vy: 0.2 + Math.random() * 0.35,
+          vx: (Math.random() - 0.5) * 0.25,
+          type: Math.random() > 0.45 ? "gold" : "petal",
+          alpha: 0.18 + Math.random() * 0.32,
+          rot: Math.random() * Math.PI * 2,
+        }));
+      }
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p) => {
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(p.y * 0.01) * 0.15;
+          p.rot += 0.007;
+          if (p.y > canvas.height + 10) {
+            p.y = -10;
+            p.x = Math.random() * canvas.width;
+          }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.globalAlpha = p.alpha;
+          if (p.type === "gold") {
+            ctx.fillStyle = "#C5A47E";
+            ctx.beginPath();
+            ctx.arc(0, 0, p.r * 0.7, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillStyle = "#DFABB7";
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.r * 1.4, p.r * 0.7, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        });
+        requestAnimationFrame(animateParticles);
+      }
+
+      window.addEventListener("resize", resizeCanvas);
+
+      window.onload = function () {
+        resizeCanvas();
+        initParticles();
+        animateParticles();
+        populateForm();
+      };
+    </script>
+  </body>
+</html>
